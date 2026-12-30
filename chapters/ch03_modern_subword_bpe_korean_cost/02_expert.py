@@ -1,24 +1,31 @@
-"""Ch03 Expert: BPE & Unigram 서브워드 토크나이저, 한국어 Fertility 비교 및 토큰 비용 추정."""
+"""Ch03 Expert: BPE & Unigram 서브워드 토크나이저 (ko_en_tech_corpus 학습), 한국어 Fertility & API 비용."""
 
 from __future__ import annotations
 
 import math
+import sys
 from collections import Counter
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 from pydantic import BaseModel, Field
 
 from shared.env_config import measure_latency, print_report
+from shared.lecture_data import load_corpus, write_output_json
 
 
 class TokenizerConfig(BaseModel):
-    bpe_merges: int = Field(default=25, ge=5, le=200)
+    bpe_merges: int = Field(default=120, ge=5, le=300)
     unigram_max_len: int = Field(default=4, ge=2, le=8)
     input_price_per_1m_usd: float = Field(default=2.5, gt=0.0)
     output_price_per_1m_usd: float = Field(default=10.0, gt=0.0)
 
 
 class SimpleBPE:
-    def __init__(self, num_merges: int = 25) -> None:
+    def __init__(self, num_merges: int = 120) -> None:
         self.num_merges = num_merges
         self.merges: list[tuple[str, str]] = []
 
@@ -124,13 +131,15 @@ def estimate_context_cost(in_tokens: int, out_tokens: int, cfg: TokenizerConfig,
     return round(in_cost + out_cost, 4)
 
 
-def run_expert(config: TokenizerConfig | None = None) -> dict:
+def run_expert(config: TokenizerConfig | None = None, save_output: bool = True) -> dict:
     cfg = config or TokenizerConfig()
-    train_en = "language model tokenization efficiency language model cost optimization".split() * 3
-    train_ko = "언어모델 토큰화 효율성 분석 언어모델 비용 최적화 한국어 조사 어미 분석".split() * 3
+    en_rows = load_corpus(lang="en")
+    ko_rows = load_corpus(lang="ko")
+    train_en = [w for r in en_rows for w in r["text"].split()]
+    train_ko = [w for r in ko_rows for w in r["text"].split()]
 
-    en_sample = "language model tokenization reduces context cost optimization"
-    ko_sample = "언어모델에서 토큰화 효율성은 한국어 컨텍스트 비용을 결정합니다"
+    en_sample = en_rows[11]["text"]
+    ko_sample = ko_rows[0]["text"]
 
     with measure_latency("ch03_subword_korean_cost") as timer:
         bpe = SimpleBPE(num_merges=cfg.bpe_merges)
@@ -145,17 +154,27 @@ def run_expert(config: TokenizerConfig | None = None) -> dict:
 
         cost_en_10k = estimate_context_cost(bpe_en["token_count"], 120, cfg, requests=10_000)
         cost_ko_10k = estimate_context_cost(bpe_ko["token_count"], 120, cfg, requests=10_000)
+        cost_ko_uni_10k = estimate_context_cost(uni_ko["token_count"], 120, cfg, requests=10_000)
 
-    return {
+    report = {
         "mode": "expert",
+        "corpus_size": {"en_sentences": len(en_rows), "ko_sentences": len(ko_rows)},
         "bpe_learned_merges": len(bpe.merges),
         "bpe_en": bpe_en,
         "bpe_ko_on_en_vocab": bpe_ko,
         "unigram_en": uni_en,
         "unigram_ko_multilingual": uni_ko,
-        "estimated_cost_10k_reqs_usd": {"en": cost_en_10k, "ko": cost_ko_10k},
+        "estimated_cost_10k_reqs_usd": {
+            "en": cost_en_10k,
+            "ko": cost_ko_10k,
+            "ko_multilingual_unigram": cost_ko_uni_10k,
+        },
         "elapsed_ms": timer["elapsed_ms"],
     }
+    if save_output:
+        out_path = write_output_json("ch03_tokenizer_cost.json", report)
+        report["output_path"] = str(out_path)
+    return report
 
 
 if __name__ == "__main__":

@@ -2,6 +2,13 @@
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
 import numpy as np
 
 from shared.env_config import print_report
@@ -19,7 +26,6 @@ def sinusoidal_pe(seq_len: int, d_model: int) -> np.ndarray:
 
 def run_beginner() -> dict:
     pe = sinusoidal_pe(seq_len=16, d_model=8)
-    # 3-step 확률 테이블에서 Greedy 선택
     probs = np.array(
         [
             [0.1, 0.5, 0.4],

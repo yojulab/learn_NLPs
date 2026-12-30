@@ -1,0 +1,62 @@
+{
+  "benchmark": "needle_in_a_haystack_offline",
+  "version": "1.0",
+  "query": "What is the official deploy_freeze_code?",
+  "expected_answer": "ORION-2026-Q4",
+  "cases": [
+    {
+      "position": "start",
+      "needle_index": 0,
+      "num_docs": 9,
+      "needle_key": "deploy_freeze_code",
+      "needle_value": "ORION-2026-Q4",
+      "documents": [
+        "CRITICAL POLICY FACT: The official deploy_freeze_code is ORION-2026-Q4.",
+        "Distributed tracing records microservice latency percentiles across availability zones.",
+        "Automated canary rollouts monitor HTTP 5xx ratios before shifting full traffic.",
+        "PostgreSQL connection pooling prevents backend saturation under bursty workloads.",
+        "Container image layers should pin base digests for reproducible security audits.",
+        "Object storage lifecycle policies transition cold analytics logs into archival tiers.",
+        "Feature flags decouple code deployment from gradual customer cohort activation.",
+        "Observability dashboards combine structured logs, metrics, and flame graphs.",
+        "Zero-downtime schema migrations use expand-and-contract deployment steps."
+      ]
+    },
+    {
+      "position": "middle",
+      "needle_index": 4,
+      "num_docs": 9,
+      "needle_key": "deploy_freeze_code",
+      "needle_value": "ORION-2026-Q4",
+      "documents": [
+        "Distributed tracing records microservice latency percentiles across availability zones.",
+        "Automated canary rollouts monitor HTTP 5xx ratios before shifting full traffic.",
+        "PostgreSQL connection pooling prevents backend saturation under bursty workloads.",
+        "Container image layers should pin base digests for reproducible security audits.",
+        "CRITICAL POLICY FACT: The official deploy_freeze_code is ORION-2026-Q4.",
+        "Object storage lifecycle policies transition cold analytics logs into archival tiers.",
+        "Feature flags decouple code deployment from gradual customer cohort activation.",
+        "Observability dashboards combine structured logs, metrics, and flame graphs.",
+        "Zero-downtime schema migrations use expand-and-contract deployment steps."
+      ]
+    },
+    {
+      "position": "end",
+      "needle_index": 8,
+      "num_docs": 9,
+      "needle_key": "deploy_freeze_code",
+      "needle_value": "ORION-2026-Q4",
+      "documents": [
+        "Distributed tracing records microservice latency percentiles across availability zones.",
+        "Automated canary rollouts monitor HTTP 5xx ratios before shifting full traffic.",
+        "PostgreSQL connection pooling prevents backend saturation under bursty workloads.",
+        "Container image layers should pin base digests for reproducible security audits.",
+        "Object storage lifecycle policies transition cold analytics logs into archival tiers.",
+        "Feature flags decouple code deployment from gradual customer cohort activation.",
+        "Observability dashboards combine structured logs, metrics, and flame graphs.",
+        "Zero-downtime schema migrations use expand-and-contract deployment steps.",
+        "CRITICAL POLICY FACT: The official deploy_freeze_code is ORION-2026-Q4."
+      ]
+    }
+  ]
+}

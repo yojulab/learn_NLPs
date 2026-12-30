@@ -6,10 +6,40 @@
 
 | 단원 | 폴더 | 핵심 주제 | 알고리즘/지표 |
 | :--- | :--- | :--- | :--- |
-| Ch 01 | `chapters/ch01_classic_statistical_nlp_word2vec` | 통계 NLP & Word2Vec | BoW, TF-IDF, Bigram/Trigram Laplace Smoothing & Perplexity, Skip-gram with Negative Sampling (SGNS) |
-| Ch 02 | `chapters/ch02_classic_seq2seq_greedy_beam` | Seq2Seq & 디코딩 | 고정 컨텍스트 병목, Sinusoidal Positional Encoding, Greedy vs Length-penalized Beam Search |
-| Ch 03 | `chapters/ch03_modern_subword_bpe_korean_cost` | 서브워드 토크나이저 & 비용 | BPE / Unigram 학습, 한국어 교착어 Fertility & 압축률 비교, 컨텍스트 토큰 비용 추정 |
-| Ch 04 | `chapters/ch04_modern_decoder_rope_gqa_kvcache` | 현대 디코더 & 샘플링 | RoPE + GQA + Top-k Sparse MoE, KV Cache O(T²)→O(T) 벤치마크, Top-k/Top-p/Min-p & Lost-in-the-Middle |
+| Ch 01 | `chapters/ch01_classic_statistical_nlp_word2vec` | 통계 NLP & 정적 임베딩 | BoW, TF-IDF, Bigram/Trigram Perplexity, SGNS Word2Vec & **GloVe 동시발생 행렬** (`data/outputs/ch01_stat_nlp.json`) |
+| Ch 02 | `chapters/ch02_classic_seq2seq_greedy_beam` | Seq2Seq & 마스크/디코딩 | 고정 컨텍스트 병목, Sinusoidal PE, **MLM vs NTP 인과적 마스크 비교**, Greedy vs Beam Search (`data/outputs/ch02_seq2seq_mlm_ntp.json`) |
+| Ch 03 | `chapters/ch03_modern_subword_bpe_korean_cost` | 서브워드 토크나이저 & 비용 | `ko_en_tech_corpus.jsonl` 학습 BPE / Unigram, 한국어 교착어 Fertility & API 비용 (`data/outputs/ch03_tokenizer_cost.json`) |
+| Ch 04 | `chapters/ch04_modern_decoder_rope_gqa_kvcache` | 현대 디코더 & 샘플링 | RoPE + GQA + Top-k Sparse MoE, KV Cache 벤치마크, Top-k/Top-p/Min-p & **Needle Lost-in-the-Middle** (`data/outputs/ch04_kvcache_litm.json`) |
+
+## 실습 데이터 (`data/`)
+
+- `data/corpus/ko_en_tech_corpus.jsonl`: 한국어 교착어 20문장 + 영어 기술 20문장 (총 40문장, tracked)
+- `data/long_context/needle_haystack_docs.json`: start / middle / end 위치 needle 문서셋 (tracked)
+- `data/outputs/`: 챕터 실행 리포트 JSON (`.gitignore` 제외)
+
+```bash
+/tmp/lecture_venv/bin/python -m shared.lecture_data
+```
+
+## 4가지 실행 모드
+
+1. **직접 실행 (`PYTHONPATH` 불필요)**
+   ```bash
+   env -u PYTHONPATH /tmp/lecture_venv/bin/python chapters/ch01_classic_statistical_nlp_word2vec/01_beginner.py
+   env -u PYTHONPATH /tmp/lecture_venv/bin/python chapters/ch01_classic_statistical_nlp_word2vec/02_expert.py
+   ```
+2. **자동 검증 (`pytest`)**
+   ```bash
+   /tmp/lecture_venv/bin/pytest chapters -v
+   ```
+3. **경량 노트북 (`lab_minimal.ipynb`)**
+   각 챕터 폴더에서 `lab_minimal.ipynb`의 코드 셀을 순서대로 실행합니다.
+4. **Docker 실행**
+   ```bash
+   cd dockers
+   ./run.sh --profile app up -d --build
+   ./run.sh exec app pytest -v
+   ```
 
 ## 전체 파이프라인 아키텍처
 

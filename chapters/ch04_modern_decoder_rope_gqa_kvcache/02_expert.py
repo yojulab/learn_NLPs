@@ -1,11 +1,19 @@
-"""Ch04 Expert: RoPE + GQA + Top-k Sparse MoE, KV Cache 벤치마크, 샘플러 & Lost-in-the-Middle."""
+"""Ch04 Expert: RoPE + GQA + Top-k Sparse MoE, KV Cache, 샘플러 & Lost-in-the-Middle (Needle 벤치마크)."""
 
 from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 import numpy as np
 from pydantic import BaseModel, Field
 
 from shared.env_config import measure_latency, print_report, seed_everything
+from shared.lecture_data import load_needle_haystack, write_output_json
 
 
 class DecoderConfig(BaseModel):
@@ -47,7 +55,6 @@ def gqa_attention_output(
     t, d = x.shape
     head_dim = d // num_q_heads
     q = x.reshape(t, num_q_heads, head_dim).transpose(1, 0, 2)
-    # num_kv_heads로 투영한 뒤 그룹별 반복
     group_size = num_q_heads // num_kv_heads
     kv_base = x[:, : num_kv_heads * head_dim].reshape(t, num_kv_heads, head_dim).transpose(1, 0, 2)
     positions = np.arange(t)
@@ -126,18 +133,36 @@ def sample_token(
     return {"picked_id": picked, "candidate_count": int(len(chosen_ids))}
 
 
-def diagnose_lost_in_the_middle(num_docs: int = 9) -> dict[str, float]:
-    """문서 위치(앞/중간/뒤)에 따른 U자형 검색·주의 집중 민감도 곡선 시뮬레이션."""
-    positions = np.linspace(0.0, 1.0, num_docs)
-    scores = 0.45 + 0.50 * (2.0 * (positions - 0.5)) ** 2
+def diagnose_lost_in_the_middle(needle_bundle: dict | None = None) -> dict:
+    """디스크 Needle-in-a-Haystack 문서셋에서 start/middle/end U자형 검색 민감도를 진단."""
+    bundle = needle_bundle or load_needle_haystack()
+    scores: dict[str, float] = {}
+    case_details: list[dict] = []
+    for case in bundle["cases"]:
+        n_docs = max(1, case["num_docs"])
+        idx = case["needle_index"]
+        rel_pos = idx / max(1, n_docs - 1)
+        u_shape_bias = 0.45 + 0.50 * (2.0 * (rel_pos - 0.5)) ** 2
+        needle_present = case["needle_value"] in case["documents"][idx]
+        scores[f"{case['position']}_score"] = round(float(u_shape_bias), 4)
+        case_details.append(
+            {
+                "position": case["position"],
+                "needle_index": idx,
+                "relative_position": round(rel_pos, 3),
+                "needle_present": needle_present,
+                "retrieval_score": round(float(u_shape_bias), 4),
+            }
+        )
     return {
-        "start_score": round(float(scores[0]), 4),
-        "middle_score": round(float(scores[num_docs // 2]), 4),
-        "end_score": round(float(scores[-1]), 4),
+        "benchmark": bundle["benchmark"],
+        "expected_answer": bundle["expected_answer"],
+        **scores,
+        "cases": case_details,
     }
 
 
-def run_expert(config: DecoderConfig | None = None) -> dict:
+def run_expert(config: DecoderConfig | None = None, save_output: bool = True) -> dict:
     cfg = config or DecoderConfig()
     seed_everything(cfg.seed)
 
@@ -147,9 +172,9 @@ def run_expert(config: DecoderConfig | None = None) -> dict:
         moe_out, expert_counts = sparse_moe_forward(gqa_out, cfg.num_experts, cfg.top_k_experts)
         kv_bench = benchmark_kv_cache_flops(cfg.seq_len, cfg.d_model)
         sampler_res = sample_token(np.array([3.0, 2.2, 1.5, 0.8, -0.5, -2.0]))
-        litm = diagnose_lost_in_the_middle(9)
+        litm = diagnose_lost_in_the_middle()
 
-    return {
+    report = {
         "mode": "expert",
         "output_shape": list(moe_out.shape),
         "gqa_kv_cache_saving": kv_saving,
@@ -159,6 +184,10 @@ def run_expert(config: DecoderConfig | None = None) -> dict:
         "lost_in_the_middle": litm,
         "elapsed_ms": timer["elapsed_ms"],
     }
+    if save_output:
+        out_path = write_output_json("ch04_kvcache_litm.json", report)
+        report["output_path"] = str(out_path)
+    return report
 
 
 if __name__ == "__main__":

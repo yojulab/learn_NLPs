@@ -1,10 +1,17 @@
-"""Ch03 Beginner: 최소 BPE(Byte Pair Encoding) 병합 학습 및 토큰화."""
+"""Ch03 Beginner: 최소 BPE(Byte Pair Encoding) 병합 학습 및 토큰화 (디스크 코퍼스 기반)."""
 
 from __future__ import annotations
 
+import sys
 from collections import Counter
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 from shared.env_config import print_report
+from shared.lecture_data import load_corpus
 
 
 def train_bpe_simple(words: list[str], num_merges: int = 10) -> list[tuple[str, str]]:
@@ -38,9 +45,10 @@ def train_bpe_simple(words: list[str], num_merges: int = 10) -> list[tuple[str, 
 
 
 def run_beginner() -> dict:
-    corpus = ["low", "lower", "lowest", "newest", "widest", "low", "lower"]
+    en_rows = load_corpus(lang="en")[:8]
+    corpus = [w for r in en_rows for w in r["text"].split()]
     raw_chars = sum(len(w) + 1 for w in corpus)
-    merges = train_bpe_simple(corpus, num_merges=8)
+    merges = train_bpe_simple(corpus, num_merges=12)
 
     tokens_after = raw_chars
     for _ in merges:
@@ -48,6 +56,7 @@ def run_beginner() -> dict:
 
     return {
         "mode": "beginner",
+        "corpus_words": len(corpus),
         "num_merges_learned": len(merges),
         "sample_merges": [f"{a}+{b}" for a, b in merges[:4]],
         "raw_symbol_count": raw_chars,

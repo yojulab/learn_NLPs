@@ -1,21 +1,25 @@
-"""Ch01 Beginner: BoW, TF-IDF 벡터화 및 Bigram Laplace Perplexity."""
+"""Ch01 Beginner: BoW, TF-IDF 벡터화 및 Bigram Laplace Perplexity (디스크 코퍼스 기반)."""
 
 from __future__ import annotations
 
 import math
+import sys
 from collections import Counter
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 import numpy as np
 
 from shared.env_config import print_report
+from shared.lecture_data import load_corpus
 
 
 def run_beginner() -> dict:
-    docs = [
-        "neural language model learns word vectors",
-        "word vectors capture semantic meaning",
-        "statistical model uses ngram counts",
-    ]
+    en_rows = load_corpus(lang="en")[:6]
+    docs = [r["text"] for r in en_rows]
     tokenized = [d.split() for d in docs]
     vocab = sorted({w for d in tokenized for w in d})
     v_idx = {w: i for i, w in enumerate(vocab)}
@@ -42,6 +46,7 @@ def run_beginner() -> dict:
 
     return {
         "mode": "beginner",
+        "num_docs": len(docs),
         "vocab_size": V,
         "tfidf_shape": list(tfidf.shape),
         "bigram_perplexity": round(ppl, 4),

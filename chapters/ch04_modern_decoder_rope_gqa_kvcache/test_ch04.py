@@ -1,6 +1,7 @@
 """Ch04 pytest 검증."""
 
 import importlib
+from pathlib import Path
 
 
 def test_ch04_beginner_and_expert() -> None:
@@ -18,3 +19,6 @@ def test_ch04_beginner_and_expert() -> None:
     litm = e_res["lost_in_the_middle"]
     assert litm["start_score"] > litm["middle_score"]
     assert litm["end_score"] > litm["middle_score"]
+    assert all(c["needle_present"] for c in litm["cases"])
+    assert Path(e_res["output_path"]).name == "ch04_kvcache_litm.json"
+    assert Path(e_res["output_path"]).exists()

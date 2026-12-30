@@ -1,0 +1,40 @@
+{"id": "en-01", "lang": "en", "domain": "nlp_llm", "text": "cat plays in the garden every morning"}
+{"id": "en-02", "lang": "en", "domain": "nlp_llm", "text": "dog plays in the garden near the tree"}
+{"id": "en-03", "lang": "en", "domain": "nlp_llm", "text": "cat sleeps on the sofa after dinner"}
+{"id": "en-04", "lang": "en", "domain": "nlp_llm", "text": "dog sleeps on the sofa by the window"}
+{"id": "en-05", "lang": "en", "domain": "nlp_llm", "text": "car drives on the road toward the city"}
+{"id": "en-06", "lang": "en", "domain": "nlp_llm", "text": "bus drives on the road during rush hour"}
+{"id": "en-07", "lang": "en", "domain": "nlp_llm", "text": "neural language model learns dense word vectors"}
+{"id": "en-08", "lang": "en", "domain": "nlp_llm", "text": "word vectors capture semantic similarity and context"}
+{"id": "en-09", "lang": "en", "domain": "nlp_llm", "text": "statistical model uses ngram counts and smoothing"}
+{"id": "en-10", "lang": "en", "domain": "nlp_llm", "text": "transformer attention connects distant tokens directly"}
+{"id": "en-11", "lang": "en", "domain": "nlp_llm", "text": "subword tokenizer splits rare words into pieces"}
+{"id": "en-12", "lang": "en", "domain": "nlp_llm", "text": "language model tokenization reduces context cost optimization"}
+{"id": "en-13", "lang": "en", "domain": "nlp_llm", "text": "beam search explores multiple decoding hypotheses efficiently"}
+{"id": "en-14", "lang": "en", "domain": "nlp_llm", "text": "greedy decoding selects the highest probability token"}
+{"id": "en-15", "lang": "en", "domain": "nlp_llm", "text": "positional encoding injects sequence order into embeddings"}
+{"id": "en-16", "lang": "en", "domain": "nlp_llm", "text": "kv cache eliminates redundant attention key projections"}
+{"id": "en-17", "lang": "en", "domain": "nlp_llm", "text": "grouped query attention shrinks inference memory footprint"}
+{"id": "en-18", "lang": "en", "domain": "nlp_llm", "text": "sparse mixture of experts routes tokens selectively"}
+{"id": "en-19", "lang": "en", "domain": "nlp_llm", "text": "rotary embeddings preserve relative token distances"}
+{"id": "en-20", "lang": "en", "domain": "nlp_llm", "text": "long context retrieval degrades near the middle"}
+{"id": "ko-01", "lang": "ko", "domain": "nlp_llm", "text": "언어모델에서 토큰화 효율성은 한국어 컨텍스트 비용을 결정합니다"}
+{"id": "ko-02", "lang": "ko", "domain": "nlp_llm", "text": "한국어는 조사와 어미가 결합되는 교착어 특성 때문에 토큰 수가 증가합니다"}
+{"id": "ko-03", "lang": "ko", "domain": "nlp_llm", "text": "서브워드 토크나이저는 희귀 단어를 의미 있는 조각으로 분할합니다"}
+{"id": "ko-04", "lang": "ko", "domain": "nlp_llm", "text": "바이트 페어 인코딩은 자주 등장하는 문자 쌍을 반복적으로 병합합니다"}
+{"id": "ko-05", "lang": "ko", "domain": "nlp_llm", "text": "유니그램 언어모델은 로그 확률을 최대화하는 최적 분할을 탐색합니다"}
+{"id": "ko-06", "lang": "ko", "domain": "nlp_llm", "text": "트랜스포머 모델은 어텐션 메커니즘으로 멀리 떨어진 토큰을 연결합니다"}
+{"id": "ko-07", "lang": "ko", "domain": "nlp_llm", "text": "순환 신경망 기반 시퀀스 투 시퀀스는 고정 길이 벡터 병목이 발생합니다"}
+{"id": "ko-08", "lang": "ko", "domain": "nlp_llm", "text": "사인 코사인 위치 인코딩은 토큰의 상대적인 순서를 표현합니다"}
+{"id": "ko-09", "lang": "ko", "domain": "nlp_llm", "text": "마스크드 언어모델은 양방향 문맥을 활용해 빈칸 토큰을 복원합니다"}
+{"id": "ko-10", "lang": "ko", "domain": "nlp_llm", "text": "자기회귀 언어모델은 인과적 마스크로 미래 토큰 참조를 차단합니다"}
+{"id": "ko-11", "lang": "ko", "domain": "nlp_llm", "text": "그리디 디코딩은 매 단계마다 가장 높은 확률의 토큰을 선택합니다"}
+{"id": "ko-12", "lang": "ko", "domain": "nlp_llm", "text": "빔 서치는 여러 후보 경로를 유지해 전역 확률을 개선합니다"}
+{"id": "ko-13", "lang": "ko", "domain": "nlp_llm", "text": "키 값 캐시는 디코딩 단계의 중복 연산을 크게 줄여줍니다"}
+{"id": "ko-14", "lang": "ko", "domain": "nlp_llm", "text": "그룹 쿼리 어텐션은 추론 시 메모리 대역폭 사용량을 절감합니다"}
+{"id": "ko-15", "lang": "ko", "domain": "nlp_llm", "text": "회전 위치 임베딩은 쿼리와 키 벡터에 상대 위치를 반영합니다"}
+{"id": "ko-16", "lang": "ko", "domain": "nlp_llm", "text": "희소 전문가 혼합 모델은 토큰마다 일부 전문가만 활성화합니다"}
+{"id": "ko-17", "lang": "ko", "domain": "nlp_llm", "text": "긴 문맥에서 중간 위치에 배치된 핵심 정보는 누락되기 쉽습니다"}
+{"id": "ko-18", "lang": "ko", "domain": "nlp_llm", "text": "온도와 탑피 샘플링은 생성 텍스트의 다양성과 안정성을 조절합니다"}
+{"id": "ko-19", "lang": "ko", "domain": "nlp_llm", "text": "민피 샘플링은 최고 확률 대비 너무 낮은 후보 토큰을 제거합니다"}
+{"id": "ko-20", "lang": "ko", "domain": "nlp_llm", "text": "토큰 압축률이 높을수록 API 입력 비용과 지연 시간이 감소합니다"}
