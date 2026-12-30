@@ -1,3 +1,48 @@
+# learn_NLPs — Part 3-1. LLM 1~3일차: NLP·토큰화·Transformer·디코딩
+
+통계 기반 NLP·Word2Vec에서 출발해 Seq2Seq·Beam Search, 서브워드 BPE/Unigram 토큰화 및 한국어 비용 분석, 현대적 RoPE·GQA·Sparse MoE·KV Cache 디코더와 샘플링/위치 민감도 진단까지 **오프라인 환경에서 재현 가능하도록** 구성한 실습 저장소입니다.
+
+## 커리큘럼 매핑 요약
+
+| 단원 | 폴더 | 핵심 주제 | 알고리즘/지표 |
+| :--- | :--- | :--- | :--- |
+| Ch 01 | `chapters/ch01_classic_statistical_nlp_word2vec` | 통계 NLP & Word2Vec | BoW, TF-IDF, Bigram/Trigram Laplace Smoothing & Perplexity, Skip-gram with Negative Sampling (SGNS) |
+| Ch 02 | `chapters/ch02_classic_seq2seq_greedy_beam` | Seq2Seq & 디코딩 | 고정 컨텍스트 병목, Sinusoidal Positional Encoding, Greedy vs Length-penalized Beam Search |
+| Ch 03 | `chapters/ch03_modern_subword_bpe_korean_cost` | 서브워드 토크나이저 & 비용 | BPE / Unigram 학습, 한국어 교착어 Fertility & 압축률 비교, 컨텍스트 토큰 비용 추정 |
+| Ch 04 | `chapters/ch04_modern_decoder_rope_gqa_kvcache` | 현대 디코더 & 샘플링 | RoPE + GQA + Top-k Sparse MoE, KV Cache O(T²)→O(T) 벤치마크, Top-k/Top-p/Min-p & Lost-in-the-Middle |
+
+## 전체 파이프라인 아키텍처
+
+```mermaid
+flowchart LR
+    A["Ch01: Statistical NLP
+(TF-IDF / N-gram / SGNS)"] --> B["Ch02: Seq2Seq & Decoding
+(PE / Greedy / Beam)"]
+    B --> C["Ch03: Subword & Cost
+(BPE / Unigram / Korean)"]
+    C --> D["Ch04: Modern Decoder
+(RoPE / GQA / MoE / KV)"]
+```
+
+## Docker 3단계 빠른 시작
+
+```bash
+cd dockers
+./run.sh --profile app up -d --build
+./run.sh exec app pytest -v
+```
+
+## 실습 파일 가이드 (`01_beginner.py` vs `02_expert.py` vs `lab_minimal.ipynb`)
+
+- **`01_beginner.py`**: 핵심 원리를 최소 코드(40~70줄)로 확인하는 입문 스크립트 (`run_beginner() -> dict`)
+- **`02_expert.py`**: Pydantic/dataclass 검증, 정량 평가 지표, 예외/폴백 처리를 포함한 실무형 코드 (`run_expert() -> dict`)
+- **`lab_minimal.ipynb`**: Markdown 설명과 입문·전문가 실행 비교 셀로 구성된 경량 노트북
+- **`test_chXX.py`**: 오프라인에서 핵심 수치 불변식을 자동 검증하는 pytest 테스트
+
+---
+
+## Legacy / Reference Archive
+
 ### 강의 내용 참조 : https://github.com/insightcampus/sesac-nlp
 * 주요 참조 
   * https://gluebenchmark.com/

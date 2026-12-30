@@ -1,0 +1,28 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: dockers/Dockerfile.app
+    container_name: ${PROJECT_NAME:-learn_NLPs}_app
+    profiles: ["app", "all"]
+    env_file:
+      - .env.docker
+    volumes:
+      - ..:/apps/learn_NLPs
+    working_dir: /apps/learn_NLPs
+    stdin_open: true
+    tty: true
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ${PROJECT_NAME:-learn_NLPs}_ollama
+    profiles: ["ollama", "all"]
+    environment:
+      - OLLAMA_HOST=${OLLAMA_HOST:-0.0.0.0:11434}
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  ollama_data:
